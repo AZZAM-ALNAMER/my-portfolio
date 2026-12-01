@@ -313,15 +313,9 @@ export const profileData = {
         "Queried the Groq models endpoint to find which models were really available and tool-capable, after 404 and 400 errors from deprecated model names.",
         "Deployed the agent as a Gradio app on a Hugging Face Space with OAuth login that submits answers to the course leaderboard.",
       ],
-      limitations: [
-        "The live Space runs the course evaluation. It is not an open chat app.",
-        "Tool output is cut at 2,500 characters to fit free-tier limits, which can drop details from long pages.",
-        "It depends on free-tier APIs that can throttle, and answers are graded by exact string match.",
-      ],
       stack: ["Python", "LangGraph", "LangChain", "Groq", "Gradio", "Hugging Face Spaces", "DuckDuckGo Search"],
       technologies: ["Python", "LangGraph", "LangChain", "Groq API", "Gradio", "Hugging Face Spaces", "DuckDuckGo Search (ddgs)", "GAIA benchmark"],
       links: [
-        { label: "Source Code", url: "https://huggingface.co/spaces/ZEZO9090/Final_Assignment_Template/tree/main" },
         { label: "Live Space", url: "https://huggingface.co/spaces/ZEZO9090/Final_Assignment_Template" },
       ],
       images: [],
