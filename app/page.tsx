@@ -349,7 +349,7 @@ export default function Home() {
                 Certifications
               </p>
               <ul className="space-y-6">
-                {profileData.certifications.slice(0, 3).map((cert: any) => (
+                {profileData.certifications.map((cert: any) => (
                   <li key={cert.name} className="space-y-1">
                     <p className="font-bold text-zinc-800 dark:text-zinc-200">
                       {cert.name}
@@ -360,11 +360,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {profileData.certifications.length > 3 && (
-                <p className="mt-6 text-xs text-zinc-400 font-medium">
-                  + {profileData.certifications.length - 3} more credentials
-                </p>
-              )}
             </article>
           </Interactive>
         </Slide>

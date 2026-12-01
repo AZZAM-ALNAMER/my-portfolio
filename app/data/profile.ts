@@ -355,7 +355,7 @@ export const profileData = {
   education: {
     degree: "Bachelor's Degree in Software Engineering",
     institution: "OSTIM Technical University",
-    specialization: "Ankara, Turkey · GPA: 3.50 / 4.00",
+    specialization: "Ankara, Turkey",
     graduation: "Graduated",
   },
   languages: [
