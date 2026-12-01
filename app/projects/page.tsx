@@ -7,6 +7,7 @@ import { profileData } from "../data/profile";
 import FineTuningWorkflow from "../components/shared/FineTuningWorkflow";
 import { HousePriceWorkflow } from "../components/shared/HousePriceShowcase";
 import { FlyrankWorkflow } from "../components/shared/FlyrankShowcase";
+import { GaiaWorkflow } from "../components/shared/GaiaShowcase";
 import { orderProjectsForCards } from "../utils/projectCardOrder";
 
 export const metadata: Metadata = {
@@ -41,6 +42,8 @@ export default function Project() {
                     <HousePriceWorkflow compact />
                   ) : project.slug === "llm-finetuning-vm-allocation" ? (
                     <FineTuningWorkflow compact />
+                  ) : project.slug === "gaia-research-agent-langgraph" ? (
+                    <GaiaWorkflow compact />
                   ) : <Image
                     src={
                       project.images && project.images.length > 0

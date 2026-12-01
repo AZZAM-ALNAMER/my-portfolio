@@ -7,6 +7,7 @@ import FineTuningShowcase from "@/app/components/shared/FineTuningShowcase";
 import Link from "next/link";
 import HousePriceShowcase from "@/app/components/shared/HousePriceShowcase";
 import FlyrankShowcase from "@/app/components/shared/FlyrankShowcase";
+import GaiaShowcase from "@/app/components/shared/GaiaShowcase";
 
 type Props = {
   params: {
@@ -79,6 +80,8 @@ export default function Project({ params }: Props) {
             <HousePriceShowcase />
           ) : slug === "llm-finetuning-vm-allocation" ? (
             <FineTuningShowcase />
+          ) : slug === "gaia-research-agent-langgraph" ? (
+            <GaiaShowcase />
           ) : (
             <ProjectGallery images={project.images} projectName={project.name} />
           )}
@@ -102,7 +105,15 @@ export default function Project({ params }: Props) {
             {"limitations" in project && project.limitations && (
               <div className="rounded-xl border border-zinc-200 bg-[#F3F2EF]/60 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                 <h2 className="mb-2 text-lg font-semibold text-zinc-800 dark:text-zinc-200">Known Limitations &amp; Planned Improvements</h2>
-                <p className="leading-7">{project.limitations}</p>
+                {Array.isArray(project.limitations) ? (
+                  <ul className="list-disc list-inside space-y-2 leading-7 marker:text-zinc-400">
+                    {project.limitations.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="leading-7">{project.limitations}</p>
+                )}
               </div>
             )}
 
@@ -111,7 +122,7 @@ export default function Project({ params }: Props) {
                 Tech Stack
               </h2>
               <div className="flex flex-wrap gap-2 text-xs">
-                {project.stack.map((tech) => (
+                {("technologies" in project && project.technologies ? project.technologies : project.stack).map((tech) => (
                   <span
                     key={`${project.slug}-${tech}`}
                     className="px-3 py-1 rounded-full border dark:border-zinc-800 border-zinc-200 bg-zinc-50 dark:bg-zinc-800/50"
@@ -135,7 +146,7 @@ export default function Project({ params }: Props) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`inline-flex items-center gap-2 rounded-md border border-primary-color px-5 py-3 font-medium transition-colors ${
-                        link.label === "Live Demo"
+                        link.label === "Live Demo" || link.label === "Live Space"
                           ? "bg-primary-color text-white hover:bg-secondary-color"
                           : "bg-white text-primary-color hover:border-secondary-color hover:text-secondary-color"
                       }`}

@@ -298,6 +298,34 @@ export const profileData = {
       links: [{ label: "GitHub", url: "https://github.com/AZZAM-ALNAMER/end-to-end-house-price-ml" }],
       images: [],
     },
+    {
+      slug: "gaia-research-agent-langgraph",
+      name: "GAIA Research Agent (LangGraph)",
+      role: "Course Capstone · Hugging Face",
+      period: "2026",
+      focus: "A ReAct-style agent built for the final unit of the Hugging Face AI Agents Course. Given a question from the GAIA Level 1 benchmark, it plans its steps, calls tools to inspect attached files, search the web, read webpages and run Python, and returns one exact answer string. It runs in a Gradio app on a Hugging Face Space that fetches the 20 evaluation questions and submits the answers to the course leaderboard.",
+      description: "A LangGraph agent that answers multi-step research, calculation and file questions from the GAIA benchmark using web search, Python and file tools. Built for the Hugging Face AI Agents Course.",
+      impact: "Course Capstone · Hugging Face · 2026",
+      achievements: [
+        "Built a LangGraph ReAct loop (assistant, tools, assistant) with four tools: file inspection, Python execution, web search and webpage reading.",
+        "Handled free-tier rate limits (429 errors) with a three-model rotation on Groq that switches models immediately, pacing between calls, and a 2,500-character cap on tool output.",
+        "Fixed runaway tool loops with a recursion limit and a fallback that forces a short final answer instead of crashing.",
+        "Queried the Groq models endpoint to find which models were really available and tool-capable, after 404 and 400 errors from deprecated model names.",
+        "Deployed the agent as a Gradio app on a Hugging Face Space with OAuth login that submits answers to the course leaderboard.",
+      ],
+      limitations: [
+        "The live Space runs the course evaluation. It is not an open chat app.",
+        "Tool output is cut at 2,500 characters to fit free-tier limits, which can drop details from long pages.",
+        "It depends on free-tier APIs that can throttle, and answers are graded by exact string match.",
+      ],
+      stack: ["Python", "LangGraph", "LangChain", "Groq", "Gradio", "Hugging Face Spaces", "DuckDuckGo Search"],
+      technologies: ["Python", "LangGraph", "LangChain", "Groq API", "Gradio", "Hugging Face Spaces", "DuckDuckGo Search (ddgs)", "GAIA benchmark"],
+      links: [
+        { label: "Source Code", url: "https://huggingface.co/spaces/ZEZO9090/Final_Assignment_Template/tree/main" },
+        { label: "Live Space", url: "https://huggingface.co/spaces/ZEZO9090/Final_Assignment_Template" },
+      ],
+      images: [],
+    },
 
   ],
   achievements: [

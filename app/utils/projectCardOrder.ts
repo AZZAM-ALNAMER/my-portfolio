@@ -4,6 +4,7 @@ const projectCardOrder = [
   "usage-metering-billing-engine",
   "house-price-prediction-ml-pipeline",
   "llm-finetuning-vm-allocation",
+  "gaia-research-agent-langgraph",
 ];
 
 export function orderProjectsForCards<T extends { slug: string }>(projects: T[]) {
