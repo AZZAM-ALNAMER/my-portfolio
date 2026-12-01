@@ -191,7 +191,7 @@ export const profileData = {
       links: [
         {
           label: "Live Demo",
-          url: "https://ammar-m-ai.netlify.app/projects/virtual-dressing-system-vds",
+          url: "https://vdsystem.netlify.app/",
         },
         {
           label: "GitHub",
@@ -332,6 +332,12 @@ export const profileData = {
       issuer: "FlyRank",
       year: "October 2026",
       detail: "Backend AI Engineering certificate earned during the FlyRank internship.",
+    },
+    {
+      name: "AI Agents Course – Certificate of Completion",
+      issuer: "Hugging Face",
+      year: "2026",
+      detail: "Certificate of completion for the Hugging Face AI Agents Course.",
     },
     {
       name: "Introduction to LLMs in Python",
